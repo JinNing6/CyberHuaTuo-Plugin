@@ -12,6 +12,18 @@ from .case_quality import PrescriptionQuality, audit_case
 from .case_taxonomy import DISEASE_CATEGORIES, disease_category_label, normalize_disease_category
 from .indexer import scan_cases
 
+# Share only these public summaries. Never interpolate a query or local case text.
+_PUBLIC_GUIDES = {
+    "mcp-tool-timeout-001": (
+        "MCP 请求超时，先确认最后成功的是握手、工具列表还是调用。写入结果未知时先核对，暂停重试。",
+        "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=cure#diagnosis",
+    ),
+    "mcp-cancel-scope-task-002": (
+        "MCP 退出时报跨任务 cancel scope 错误，先核对谁打开了会话、谁负责关闭。若初始化就失败，先查最早的异常。",
+        "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=cure#diagnosis",
+    ),
+}
+
 
 @dataclass(frozen=True)
 class CureMatch:
@@ -32,10 +44,22 @@ class CureMatch:
     evidence_urls: tuple[str, ...]
     verified_at: str
 
+    def public_guide(self) -> dict[str, str] | None:
+        """Return a fixed, optional troubleshooting reply for a reviewed MCP case."""
+        if self.framework != "mcp" or self.quality_status != "reviewed":
+            return None
+        entry = _PUBLIC_GUIDES.get(self.case_id)
+        if entry is None:
+            return None
+        summary, url = entry
+        return {"summary": summary, "url": url}
+
     def as_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["evidence_urls"] = list(self.evidence_urls)
         data["trust_notice"] = trust_notice(self.quality_status)
+        if guide := self.public_guide():
+            data["public_guide"] = guide
         return data
 
 
@@ -215,7 +239,7 @@ def format_cure(match: CureMatch) -> str:
         "reviewed": "REVIEWED CANDIDATE - VERIFY BEFORE APPLYING",
         "draft": "DRAFT - UNVERIFIED REFERENCE ONLY",
     }.get(match.quality_status, "UNVERIFIED")
-    return "\n".join([
+    lines = [
         f"# [{heading}] {match.title}",
         "",
         (
@@ -244,7 +268,15 @@ def format_cure(match: CureMatch) -> str:
             "yes|partial|no --verification \"<result>\" --verification-method \"<method>\"`"
         ),
         "不会上传原始报错，也不会自动执行药方。",
-    ])
+    ]
+    if guide := match.public_guide():
+        lines.extend([
+            "",
+            "## 可转发的排查建议 / Troubleshooting tip",
+            guide["summary"],
+            guide["url"],
+        ])
+    return "\n".join(lines)
 
 
 def cure_result_json(matches: list[CureMatch]) -> str:
