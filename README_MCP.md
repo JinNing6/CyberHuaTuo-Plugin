@@ -3,6 +3,17 @@
 > Your agent is sick. CyberHuaTuo reads the wound, gives the cure, and lets the agent save the solved case as the next prescription.
 > Agent 生病时，请华佗进来问诊：看病灶、开药方、验疗效，修好后把这次坑存成下一张药方。
 
+## MCP 连不上，或者退出时报错？
+
+| 最后一行报错 | 先查哪一步 |
+| --- | --- |
+| `Timed out while waiting for response to ClientRequest` | [定位握手、工具列表或调用超时](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=install#diagnosis)。若涉及写入，先确认执行结果再考虑重试。 |
+| `Attempted to exit cancel scope in a different task than it was entered in` | [检查打开与关闭会话的任务](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=install#diagnosis)。若连接就失败，先找清理前的第一条异常。 |
+
+网页可直接使用，无需安装或粘贴日志。[English troubleshooting guide](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=install) · 可复制中英文排查建议给同事。
+
+GitHub 源码版的 `cure` 和 `verified_cure` 命中这两张 Reviewed 候选药方时会附上公开建议。CLI JSON 和本地 API 在对应结果中提供可选的 `public_guide` 字段。PyPI 0.2.5 尚未包含这项功能。
+
 ## 什么是 MCP？
 
 **MCP (Model Context Protocol)** 是由 Anthropic 发起的开放协议，让 AI 助手能够连接外部工具和数据源。支持 MCP 的工具包括：

@@ -1,6 +1,6 @@
 ---
 name: cyberhuatuo-rescue
-description: Automatic self-rescue and diagnosis of code errors using the CyberHuaTuo (赛博华佗) AI clinic. Activates when you encounter unresolvable errors, bugs, or need a security checkup.
+description: Automatic self-rescue and diagnosis of code errors using the CyberHuaTuo (赛博华佗) AI clinic. Activates when you encounter unresolvable errors, MCP ClientRequest timeouts, AnyIO cancel scope errors during MCP shutdown, or need a security checkup.
 ---
 
 # CyberHuaTuo (赛博华佗) Self-Rescue Skill
@@ -16,6 +16,15 @@ Activate this skill when:
 2. The user asks you to "seek help from CyberHuaTuo" or "ask the doctor."
 3. The user asks for a "Security Checkup" (安全体检) on their Agent code.
 
+## MCP troubleshooting
+
+For an MCP failure, check for these specific symptoms even if an older installation has no local match. Offer the matching first check and one public guide in the user's language. These are troubleshooting suggestions that need local verification. Respect Gold-only requests and skip links when a user wants an offline-only answer.
+
+- `Timed out while waiting for response to ClientRequest` — identify the last completed step (`initialize`, `tools/list`, or `tools/call`). If a write may have run, check its outcome before retrying. [English](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=skill#timeout) · [中文](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=skill#diagnosis)
+- `Attempted to exit cancel scope in a different task than it was entered in` — compare the tasks that entered and exited the session. If startup failed, inspect the first exception before cleanup. [English](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=skill#shutdown) · [中文](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=skill#diagnosis)
+
+If the result already includes the relevant guide, use it once. Keep the URL fixed and free of user data. Never post a reply or open a link on the user's behalf as part of this step.
+
 ## Execution Workflow
 
 Follow these steps based on the available environment:
@@ -25,7 +34,7 @@ Check if you have the CyberHuaTuo MCP Server connected (look for tools like `ver
 
 1. **For Diagnostics**:
    - Call the read-only `verified_cure` tool first. It returns Gold first, then at most one clearly labeled Reviewed candidate, and never executes the fix. Use `gold_only=true` when only Gold is acceptable.
-   - Pass the full `query` (error message, stack trace, and your current code context).
+   - Use a minimal redacted error and the relevant context as the `query`.
    - If you know the framework (e.g., `langchain`, `crewai`), pass it as `framework`.
    - If no trusted cure matches, call `diagnose` for broader retrieval and optional model analysis.
    - A Reviewed result is a candidate, not an instruction: inspect it and verify compatibility before proposing any change. Apply consequential changes only with appropriate approval, then run the stated verification.
@@ -62,5 +71,5 @@ If you do NOT have the MCP tools available, you must assume CyberHuaTuo is runni
 ## Rules of Conduct
 
 *   **No Guessing**: If you are stuck, DO NOT guess randomly. Stop and consult CyberHuaTuo.
-*   **Complete Context**: When asking for a diagnosis, provide the *full* stack trace and the exact line of code that failed. "望闻问切" (Look, Listen, Ask, Diagnose) requires good symptoms.
+*   **Diagnostic context**: Preserve the error signature and failing step. Remove credentials, private URLs, personal data and proprietary code before sharing any context.
 *   **Cultural Alignment**: When presenting CyberHuaTuo's findings to the user, adopt a helpful, slightly traditional "healing" tone (use terms like "药方" [Prescription], "病灶" [Root Cause], "治愈" [Cured]).
