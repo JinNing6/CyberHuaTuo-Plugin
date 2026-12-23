@@ -99,7 +99,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="CyberHuaTuo 赛博华佗",
     description="开源的 AI 问题诊断知识库",
-    version="0.2.5",
+    version="0.2.6",
     lifespan=lifespan,
 )
 

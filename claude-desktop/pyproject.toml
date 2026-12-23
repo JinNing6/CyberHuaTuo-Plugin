@@ -1,10 +1,10 @@
 [project]
 name = "cyberhuatuo-claude-desktop"
-version = "0.2.5"
+version = "0.2.6"
 description = "Claude Desktop MCPB wrapper for CyberHuaTuo."
 requires-python = ">=3.10"
 dependencies = [
-    "cyberhuatuo==0.2.5",
+    "cyberhuatuo==0.2.6",
 ]
 
 [tool.uv]
