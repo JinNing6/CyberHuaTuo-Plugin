@@ -11,6 +11,8 @@ body:
       value: |
         Use this form when you have a real Agent / MCP / LangChain / CrewAI / LlamaIndex / OpenAI SDK error and want CyberHuaTuo to diagnose it.
 
+        Missing tool results after a parallel call? [Compare the IDs locally](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=template). [核对工具结果](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=template)，只填脱敏 ID。
+
         Before posting, try the [MCP timeout or AnyIO shutdown checklist](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=template). No logs or installation needed.
         中文自查 · [MCP 请求超时](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=template#diagnosis) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=template#diagnosis)
 
