@@ -13,7 +13,7 @@
   <strong>你的 Agent 生病了？别再从头搜。接入赛博华佗，先救活，再炼方。</strong>
 </p>
 
-[**MCP shutdown clinic**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [Case and fix](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [Project home](https://github.com/JinNing6/CyberHuaTuo)
+[**MCP timeout**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=plugin) · [MCP shutdown](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [Guides in Git](cases/mcp/)
 
 ---
 

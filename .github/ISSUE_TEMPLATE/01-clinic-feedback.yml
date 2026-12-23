@@ -1,0 +1,53 @@
+name: "AI clinic feedback / 义诊复诊"
+description: "Tell us which guide you tried and what changed. 仅需药方、版本与结果。"
+title: "[Clinic feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying a guide. This is public. Include only a short, redacted observation.
+        这里只收复测结果，请勿贴日志、密钥、私有地址、业务代码或个人信息。
+  - type: input
+    id: prescription
+    attributes:
+      label: "Prescription / 药方编号"
+      placeholder: "mcp-tool-timeout-001"
+    validations:
+      required: true
+  - type: input
+    id: outcome
+    attributes:
+      label: "Outcome / 效果"
+      placeholder: "yes（有效） / partial（部分有效） / no（无效）"
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: "Stage / 出错阶段"
+      placeholder: "initialize / tools/call / shutdown"
+  - type: input
+    id: version
+    attributes:
+      label: "Versions / 相关版本"
+      placeholder: "Python and SDK, or client and version"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: "What changed / 试过哪一步，发生了什么变化"
+      placeholder: "Briefly describe the before and after. 请用一句话描述复测结果。"
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: "Source / 从哪里看到这张药方（可选）"
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Public feedback / 公开反馈"
+      options:
+        - label: "I tried this and removed private information. 我已复测并删除隐私信息。"
+          required: true
