@@ -9,12 +9,12 @@
     "id": "1256814099"
   },
   "websiteUrl": "https://github.com/JinNing6/CyberHuaTuo-Plugin",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "cyberhuatuo",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "runtimeHint": "uvx",
       "packageArguments": [
         {
