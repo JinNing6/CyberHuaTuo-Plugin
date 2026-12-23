@@ -11,10 +11,7 @@
   <strong>Your agent is sick. Diagnose the traceback, apply the cure, and save the prescription.</strong>
 </p>
 
-<p align="center">
-  <em>先急诊救命，再进入赛博华佗世界观。</em><br>
-  <em>你的 AI 生病了？粘贴报错，先开药方。</em>
-</p>
+[**MCP 调用成功，退出却报错？对照公开病例**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [查看药方](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [赛博华佗主页](https://github.com/JinNing6/CyberHuaTuo)
 
 ---
 
