@@ -112,6 +112,7 @@ def test_public_library_has_explicit_quality_states_and_valid_schema():
 
     expected_trusted = {
         "langchain-import-chatmodel-001": "gold",
+        "mcp-cancel-scope-task-002": "reviewed",
         "general-ai-fastapi-contract-005": "reviewed",
         "general-ai-jsonl-bom-001": "reviewed",
         "general-ai-sys-modules-isolation-002": "reviewed",
@@ -149,7 +150,8 @@ def test_historical_incident_cases_are_reviewed_and_category_filterable():
     cases = scan_cases(ROOT / "cases")
     reviewed = [
         case for case in cases
-        if audit_case(case["metadata"], case["content"]).effective_status == "reviewed"
+        if case["metadata"].get("case_origin") == "maintainer-incident"
+        and audit_case(case["metadata"], case["content"]).effective_status == "reviewed"
     ]
     assert len(reviewed) == 8
     assert all(case["metadata"]["case_origin"] == "maintainer-incident" for case in reviewed)

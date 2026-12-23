@@ -13,16 +13,13 @@
   <strong>你的 Agent 生病了？别再从头搜。接入赛博华佗，先救活，再炼方。</strong>
 </p>
 
-<p align="center">
-  <em>The emergency room comes first. The cyber-alchemy universe opens after the cure.</em><br>
-  <em>先急诊救命，再进入赛博华佗世界观。</em>
-</p>
+[**MCP shutdown clinic**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [Case and fix](cases/mcp/agent-behavior/cancel-scope-task-002.md) · [Project home](https://github.com/JinNing6/CyberHuaTuo)
 
 ---
 
 ## 🚨 Emergency Room: Cure First, Refine Later
 
-Your agent is sick. The traceback is long, the tabs are multiplying, and every answer looks half-right. CyberHuaTuo turns that moment into a clinic visit: name the wound, prescribe the fix, verify the cure.
+Your agent is sick. Match the traceback to a case, inspect the fix and verify it locally.
 
 The lightest route needs no model key and does not start the vector database: install once, paste the error, and receive a reviewed root cause, exact fix, verification command, safety notes, and evidence.
 
