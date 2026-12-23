@@ -13,7 +13,7 @@
   <strong>你的 Agent 生病了？别再从头搜。接入赛博华佗，先救活，再炼方。</strong>
 </p>
 
-[**MCP errors · 7 checks**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=plugin) · [中文超时排查](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=plugin) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin)
+[**Missing tool results?**](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/en/?from=plugin) · [MCP errors · 7 checks](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-errors/?from=plugin) · [中文超时排查](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=plugin) · [AnyIO 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin)
 
 ---
 

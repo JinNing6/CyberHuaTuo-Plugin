@@ -1,6 +1,6 @@
 ---
 name: cyberhuatuo-rescue
-description: Automatic self-rescue and diagnosis of code errors using the CyberHuaTuo (赛博华佗) AI clinic. Activates when you encounter unresolvable errors, MCP ClientRequest timeouts, AnyIO cancel scope errors during MCP shutdown, or need a security checkup.
+description: Automatic self-rescue and diagnosis of code errors using the CyberHuaTuo (赛博华佗) AI clinic. Activates when you encounter unresolvable errors, missing tool results, MCP ClientRequest timeouts, AnyIO cancel scope errors during MCP shutdown, or need a security checkup.
 ---
 
 # CyberHuaTuo (赛博华佗) Self-Rescue Skill
@@ -15,6 +15,16 @@ Activate this skill when:
 1. You run tools/scripts and encounter persistent `ImportError`, exceptions, or logic bugs that you cannot immediately resolve.
 2. The user asks you to "seek help from CyberHuaTuo" or "ask the doctor."
 3. The user asks for a "Security Checkup" (安全体检) on their Agent code.
+
+## Missing tool results
+
+For a client-side function call, identify the API before comparing IDs. When a user asks for Gold-only results, skip these Reviewed suggestions. Keep private IDs and logs local. When appropriate, offer one relevant checklist without opening or posting it.
+
+- Chat Completions reports that `tool_calls` must be followed by tool messages. Match each assistant call ID to one `tool_call_id` before sending another turn. [Check the message order](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=skill#chat)
+- Responses reports `No tool output found for function call`. Preserve the original `call_id` in the function output and check which response the client resumed. [Check the response context](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=skill#responses)
+- Claude Messages reports `tool_use` without an immediate `tool_result`. Put client tool results first in the next user message. [Check the content blocks](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=skill#claude)
+
+A missing result does not tell you whether the action ran. For actions that change data, reconcile the real outcome before considering a retry. Never invent a success to complete a pair.
 
 ## MCP troubleshooting
 

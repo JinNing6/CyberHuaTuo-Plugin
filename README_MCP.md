@@ -14,6 +14,18 @@
 
 从 0.2.6 开始，`cure` 和 `verified_cure` 命中这两张 Reviewed 候选药方时会附上排查建议和公开链接。CLI JSON 与本地 API 在对应结果中提供可选的 `public_guide` 字段。转发时只复制这段建议和链接，原始报错留在本地。
 
+## 工具已经执行，模型还在找结果？
+
+在[工具结果核对页](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install)选择当前接口，比较同一轮的调用和结果 ID。只输入脱敏标识，检查在浏览器内完成。
+
+| 接口 | 对应字段 |
+| --- | --- |
+| [Chat Completions](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install#chat) | `tool_calls[].id → tool_call_id` |
+| [Responses API](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install#responses) | `function_call.call_id → function_call_output.call_id` |
+| [Claude Messages](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install#claude) | `tool_use.id → tool_result.tool_use_id` |
+
+网页可直接使用。PyPI 0.2.6 未内置这三张药方。启用病例同步的 MCP 客户端在成功同步后可查阅药方中的链接。按完整报错短语匹配和这三张药方的 `public_guide` 字段需要包含本次改动的插件代码。
+
 ## 什么是 MCP？
 
 **MCP (Model Context Protocol)** 是由 Anthropic 发起的开放协议，让 AI 助手能够连接外部工具和数据源。支持 MCP 的工具包括：

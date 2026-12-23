@@ -11,7 +11,7 @@
   <strong>Your agent is sick. Diagnose the traceback, apply the cure, and save the prescription.</strong>
 </p>
 
-[**MCP 超时**](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=plugin) · [MCP 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [仓库药方](cases/mcp/)
+[**工具结果配对检查**](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=plugin) · [MCP 超时](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=plugin) · [MCP 退出异常](https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=plugin) · [仓库药方](cases/mcp/)
 
 ---
 

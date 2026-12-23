@@ -14,11 +14,23 @@ from .indexer import scan_cases
 
 # Share only these public summaries. Never interpolate a query or local case text.
 _PUBLIC_GUIDES = {
-    "mcp-tool-timeout-001": (
+    ("openai-sdk", "openai-sdk-chat-tool-results-004"): (
+        "Chat Completions 提示缺少工具结果，先核对这一轮每个 tool_calls[].id 是否都有一条对应的 tool_call_id。",
+        "https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=cure#chat",
+    ),
+    ("openai-sdk", "openai-sdk-responses-call-output-005"): (
+        "Responses API 报 No tool output found 时，把函数的 call_id 原样带回 function_call_output，再检查恢复的是哪一轮。",
+        "https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=cure#responses",
+    ),
+    ("general-ai", "general-ai-claude-tool-results-006"): (
+        "Claude 提示缺少 tool_result 时，检查下一条 user 消息是否先放齐结果块，再放文字。每个 tool_use_id 都要对应原调用。",
+        "https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=cure#claude",
+    ),
+    ("mcp", "mcp-tool-timeout-001"): (
         "MCP 请求超时，先确认最后成功的是握手、工具列表还是调用。写入结果未知时先核对，暂停重试。",
         "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-timeout/?from=cure#diagnosis",
     ),
-    "mcp-cancel-scope-task-002": (
+    ("mcp", "mcp-cancel-scope-task-002"): (
         "MCP 退出时报跨任务 cancel scope 错误，先核对谁打开了会话、谁负责关闭。若初始化就失败，先查最早的异常。",
         "https://jinning6.github.io/CyberHuaTuo/clinic/mcp-shutdown/?from=cure#diagnosis",
     ),
@@ -45,10 +57,10 @@ class CureMatch:
     verified_at: str
 
     def public_guide(self) -> dict[str, str] | None:
-        """Return a fixed, optional troubleshooting reply for a reviewed MCP case."""
-        if self.framework != "mcp" or self.quality_status != "reviewed":
+        """Return a fixed, optional troubleshooting reply for a reviewed case."""
+        if self.quality_status != "reviewed":
             return None
-        entry = _PUBLIC_GUIDES.get(self.case_id)
+        entry = _PUBLIC_GUIDES.get((self.framework, self.case_id))
         if entry is None:
             return None
         summary, url = entry
@@ -106,6 +118,21 @@ def _relevance(query: str, case: dict[str, Any]) -> float:
     if not query_tokens:
         return 0.0
     metadata = case.get("metadata", {})
+    # Some API errors have almost the same words but opposite meanings.
+    # Compare literal phrases after normalizing punctuation and whitespace.
+    phrases = metadata.get("required_phrases")
+    if phrases is not None:
+        if not isinstance(phrases, list) or not phrases:
+            return 0.0
+        normalized = " " + " ".join(re.findall(r"\w+", query.casefold())) + " "
+        if not any(
+            isinstance(phrase, str)
+            and (words := re.findall(r"\w+", phrase.casefold()))
+            and " " + " ".join(words) + " " in normalized
+            for phrase in phrases
+        ):
+            return 0.0
+        query_tokens |= set(normalized.split())
     framework_tokens = _tokens(str(metadata.get("framework", "")))
     best = 0.0
     for signature in _signature_values(case):

@@ -109,6 +109,13 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "required_phrases": {
+      "type": "array",
+      "description": "When present, at least one phrase must occur in order after case, punctuation and whitespace normalization before scoring match_signatures.",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
     "verified_at": {
       "type": "string",
       "format": "date"
