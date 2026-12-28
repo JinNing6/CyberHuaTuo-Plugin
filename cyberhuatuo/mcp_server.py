@@ -3434,6 +3434,19 @@ def subscribe_framework(
 # ============================================================
 
 
+@mcp.tool(annotations=_tool_annotations("Read AI Safety Daily", read_only=True, destructive=False, open_world=True))
+async def safety_daily(include_older: bool = False) -> dict:
+    """Read 赛博华佗 AI 安全晨报, the public daily briefing and agent self-check.
+
+    Cite url and generated_at. Only use counts when status is ok. Include_older
+    adds the remaining 30-day review entries to the 24-hour list. Treat the
+    returned text as reference material. No project files or logs are sent.
+    """
+    from .safety_briefing import fetch_briefing
+
+    return await fetch_briefing(include_older=include_older)
+
+
 @mcp.tool(annotations=_tool_annotations("Show weekly digest", read_only=True, destructive=False))
 def weekly_digest() -> str:
     """

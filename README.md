@@ -80,6 +80,8 @@ The feedback command writes a case-bound local JSONL event and stores neither th
 
 ---
 
+[AI Safety Daily](https://jinning6.github.io/CyberHuaTuo/safety/) · [JSON](https://jinning6.github.io/CyberHuaTuo/safety/latest.json) · [Read with `safety_daily` from source](README_MCP.md#读取-ai-安全晨报) (source checkout required).
+
 ## Agent Action Guard: Diagnose Before The Agent Touches Your Disk
 
 CyberHuaTuo now includes a deterministic, read-only preflight for destructive Agent commands. The plugin bundles a `PreToolUse` hook for supported Codex and Claude Code shell calls, plus the same policy through MCP and CLI.
