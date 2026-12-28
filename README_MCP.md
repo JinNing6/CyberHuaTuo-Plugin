@@ -26,6 +26,20 @@
 
 网页可直接使用。PyPI 0.2.6 未内置这三张药方。启用病例同步的 MCP 客户端在成功同步后可查阅药方中的链接。按完整报错短语匹配和这三张药方的 `public_guide` 字段需要包含本次改动的插件代码。
 
+## 读取 AI 安全晨报
+
+在支持联网读取的 Agent 中直接打开[最新 JSON](https://jinning6.github.io/CyberHuaTuo/safety/latest.json)，或在本仓库源码版的 MCP 服务里调用 `safety_daily`。已发布的 PyPI 0.2.6 不包含这个工具。
+
+> 请用 safety_daily 查今天的公告，给我一项能实际复测的自查建议，保留本期链接和核对时间。
+
+默认只列过去 24 小时内的新发和修订。传入 `{"include_older": true}` 可同时查看 30 天回看。工具只向公开晨报地址发起读取请求。可按以下方式从插件仓库根目录启动。
+
+```sh
+uv run --project . cyberhuatuo-mcp
+```
+
+仅在 `status` 为 `ok` 时引用 `counts`。公告缺失、超过 36 小时、读取失败和格式异常分别返回 `unavailable`、`stale`、`unreachable`、`invalid`，计数均为空。请保留 `url` 与 `generated_at`，查看[当期原文](https://jinning6.github.io/CyberHuaTuo/safety/)和公告中的版本说明。
+
 ## 什么是 MCP？
 
 **MCP (Model Context Protocol)** 是由 Anthropic 发起的开放协议，让 AI 助手能够连接外部工具和数据源。支持 MCP 的工具包括：

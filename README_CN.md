@@ -80,6 +80,8 @@ cyberhuatuo cure-feedback general-ai-jsonl-bom-001 partial \
 
 ---
 
+[AI 安全晨报](https://jinning6.github.io/CyberHuaTuo/safety/) · [最新 JSON](https://jinning6.github.io/CyberHuaTuo/safety/latest.json) · [用源码版 MCP 工具 `safety_daily` 读取](README_MCP.md#读取-ai-安全晨报)（PyPI 0.2.6 尚未内置）。
+
 ## Agent 行医护栏：动用户磁盘之前，先问诊
 
 赛博华佗现在提供确定性的只读危险命令预检。插件为 Codex / Claude Code 支持的 shell 调用捆绑 `PreToolUse` hook，同时提供同一套 MCP 工具和 CLI：
