@@ -11,6 +11,8 @@ from urllib.parse import urlparse
 
 import httpx
 
+from .briefing_signals import optional_sections
+
 BASE = "https://jinning6.github.io/CyberHuaTuo/safety/"
 SOURCE = "https://github.com/advisories"
 MAX_BYTES = 512 * 1024
@@ -103,6 +105,7 @@ def parse_briefing(data: dict, now: datetime, include_older: bool = False) -> di
         **result, "status": "ok", "counts": counts, "packages": names,
         "advisories": selected, "includes_older": include_older, "practice": practice,
         "window_start": _timestamp(data["window_start"]).isoformat(), "lookback_days": 30,
+        **optional_sections(data, stamp, packages, include_older),
     }
 
 
