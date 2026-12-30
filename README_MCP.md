@@ -24,21 +24,27 @@
 | [Responses API](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install#responses) | `function_call.call_id → function_call_output.call_id` |
 | [Claude Messages](https://jinning6.github.io/CyberHuaTuo/clinic/tool-results/?from=install#claude) | `tool_use.id → tool_result.tool_use_id` |
 
-网页可直接使用。PyPI 0.2.6 未内置这三张药方。启用病例同步的 MCP 客户端在成功同步后可查阅药方中的链接。按完整报错短语匹配和这三张药方的 `public_guide` 字段需要包含本次改动的插件代码。
+网页可直接使用。0.2.7 起内置这三张药方。按完整报错短语匹配后，可以从 `public_guide` 打开对应的核对步骤。
 
 ## 读取 AI 安全晨报
 
-在支持联网读取的 Agent 中直接打开[最新 JSON](https://jinning6.github.io/CyberHuaTuo/safety/latest.json)，或在本仓库源码版的 MCP 服务里调用 `safety_daily`。已发布的 PyPI 0.2.6 不包含这个工具。
+从 0.2.7 起，用 MCP 工具 `safety_daily` 直接读取公开晨报。也可以打开[网页](https://jinning6.github.io/CyberHuaTuo/safety/)或[最新 JSON](https://jinning6.github.io/CyberHuaTuo/safety/latest.json)。
 
-> 请用 safety_daily 查今天的公告，给我一项能实际复测的自查建议，保留本期链接和核对时间。
+> 请用 safety_daily 查今天的公告和版本变化。对比七天前同一批项目的 Issue 新增量，给我一项可复测的建议，保留本期链接和核对时间。
 
-默认只列过去 24 小时内的新发和修订。传入 `{"include_older": true}` 可同时查看 30 天回看。工具只向公开晨报地址发起读取请求。可按以下方式从插件仓库根目录启动。
+只读查询仅访问公开晨报地址，无需发送项目、日志或密钥。安装后重启 MCP 客户端，使用 `cyberhuatuo mcp` 启动 stdio 服务。
 
 ```sh
-uv run --project . cyberhuatuo-mcp
+python -m pip install --upgrade "cyberhuatuo>=0.2.7"
+cyberhuatuo mcp
 ```
 
-仅在 `status` 为 `ok` 时引用 `counts`。公告缺失、超过 36 小时、读取失败和格式异常分别返回 `unavailable`、`stale`、`unreachable`、`invalid`，计数均为空。请保留 `url` 与 `generated_at`，查看[当期原文](https://jinning6.github.io/CyberHuaTuo/safety/)和公告中的版本说明。
+默认返回过去 24 小时内的新发和修订公告、稳定版明细及每日自查。传入 `{"include_older": true}` 可展开近 30 天公告和近 7 天稳定版明细，后者最多 40 个。
+
+- 仅在顶层 `status` 为 `ok` 时引用 `counts`。公告缺失、超过 36 小时、读取失败和格式异常分别返回 `unavailable`、`stale`、`unreachable`、`invalid`，计数均为空。请保留 `url` 和 `generated_at`。
+- `releases` 按 PyPI 稳定版的上传时间统计，`partial` 表示只核对了 `checked` 中的包。先查 `missing` 和前版声明，再在项目中验证兼容性。
+- `ecosystem.snapshots` 提供上周基线和七期滚动快照。窗口重叠，不可相加。关闭的 Issue 可能来自往期。`sample` 按标题关键词抽样，仅作为复测线索。
+- 两个扩展字段在旧版晨报中可以缺省。扩展字段为 `invalid` 时跳过该项，保留其他通过校验的内容。[完整统计口径](https://github.com/JinNing6/CyberHuaTuo/blob/main/docs/safety/README.md)
 
 ## 什么是 MCP？
 
@@ -108,25 +114,25 @@ Marketplace release SOP lives in [`docs/MARKETPLACE_RELEASE.md`](docs/MARKETPLAC
 Marketplace readiness gate:
 
 ```bash
-cyberhuatuo install-command --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
+cyberhuatuo install-command --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
 cyberhuatuo market-ready --no-remote
-cyberhuatuo launch-assets --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
-cyberhuatuo proof-pack --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
-python -m cyberhuatuo candidate-install-smoke --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
-cyberhuatuo first-invite --username your-github-username --invitee external-contributor-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3 --source-url https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/123
-cyberhuatuo bounty --username your-github-username --framework auto --top-n 8 --release-tag v0.2.6 --target-contributors 3
-cyberhuatuo market-copy --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
-cyberhuatuo record-market --username your-github-username --framework langchain --channel pypi --status submitted --submission-url <reviewable public URL> --release-tag v0.2.6
-cyberhuatuo market-status --username your-github-username --framework langchain --release-tag v0.2.6
+cyberhuatuo launch-assets --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
+cyberhuatuo proof-pack --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
+python -m cyberhuatuo candidate-install-smoke --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
+cyberhuatuo first-invite --username your-github-username --invitee external-contributor-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3 --source-url https://github.com/JinNing6/CyberHuaTuo-Plugin/issues/123
+cyberhuatuo bounty --username your-github-username --framework auto --top-n 8 --release-tag v0.2.7 --target-contributors 3
+cyberhuatuo market-copy --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
+cyberhuatuo record-market --username your-github-username --framework langchain --channel pypi --status submitted --submission-url <reviewable public URL> --release-tag v0.2.7
+cyberhuatuo market-status --username your-github-username --framework langchain --release-tag v0.2.7
 python scripts/check_marketplace_release.py --no-remote
 
-cyberhuatuo market-ready --remote --strict-remote --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
-python scripts/check_marketplace_release.py --remote --strict-remote --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3
+cyberhuatuo market-ready --remote --strict-remote --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
+python scripts/check_marketplace_release.py --remote --strict-remote --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3
 ```
 
 The same short install decision is available inside Claude/Codex through the MCP tool `current_install_command`. It returns a **CyberHuaTuo Install Command** by fetching real PyPI JSON API latest-version proof: if PyPI is current, it recommends canonical `python -m pip install --upgrade cyberhuatuo`; if PyPI is stale or unverified, it prints the bounded **Git Tag Candidate Install Bridge** plus `candidate-install-smoke`, states that the bridge does not close the PyPI install loop, then routes directly to `challenge`, `proof-pack`, `market-copy`, and `traction-proof`.
 
-The same preflight is available inside Claude/Codex through the MCP tool `marketplace_readiness_gate`. It first prints a **Flywheel Closure Verdict** with `closed`, `not closed`, or `unverified`, **Ready gates** / total gate counts, real evidence basis, blocking gates, and the non-fabrication rule. Its **Launch Closure Checklist** then orders the final public push gates: remote acquisition routes, PyPI Trusted Publisher, GitHub `release.published` trigger or protected `workflow_dispatch` fallback readiness, registry latest-version proof, first public proof, and recheck commands. It also prints a **First Public Proof Kit** with Prefilled Growth Flywheel Issue, Share Proof Issue, and Bounty Board Issue URLs, Created Growth Issue URL, Created Share Proof Issue URL, and Created Bounty Board Issue URL placeholders, a **Community Challenge Pack** with Prefilled Tournament Cup Issue, Prefilled Mentor Pact Issue, Prefilled Sect Recruitment Issue, Prefilled Season Board Issue, created-Issue placeholders, and commands for `tournament`, `mentor`, `sect-recruit`, and `season`, a **Protected Publish Fallback** command (`gh workflow run publish-pypi.yml -f release_tag=v0.2.6`) plus **GitHub Web Release**, **GitHub Actions workflow page**, PyPI Trusted Publisher settings links, a **Git Tag Candidate Install Bridge** plus **Candidate Install Smoke Gate** for stale PyPI recovery after the public tag exists, an **Install Decision Surface** that routes maintainers through `cyberhuatuo install-command` / MCP `current_install_command` before sending contributors to PyPI, Claude, Codex, or MCP marketplaces, Growth and Bounty `record-return` ledger commands, Share `record-share` attribution, an External Contributor Path, `cyberhuatuo bounty`, `market-copy` submission copy routing, recheck commands, and a copy-ready public proof post. The bridge keeps canonical `python -m pip install --upgrade cyberhuatuo` visible, may show `python -m pip install --upgrade "cyberhuatuo @ git+https://github.com/JinNing6/CyberHuaTuo-Plugin.git@v0.2.6"`, must be verified with `python -m cyberhuatuo candidate-install-smoke`, and does not close the PyPI install loop. When the maintainer needs to target one external contributor from that exposure, `first_contributor_invite` / `cyberhuatuo first-invite` returns a **First Contributor Invite Pack** with a local candidate snapshot, an Install Decision Surface, First Soul Ring issue URLs, record-session and challenge commands, proof rechecks, and copy-ready direct invite text that tells the maintainer to paste the Recommended Install. It also prints a **Local Launch Asset Audit** and the standalone `cyberhuatuo launch-assets` command gives the same read-only audit with a **Full Public Growth Release Bundle**, a **Public Release Operator Runbook** with `git push origin HEAD:main`, **GitHub Web Release**, **GitHub Actions workflow page**, `gh release create ... --verify-tag --notes-from-tag`, protected publish fallback, `cyberhuatuo market-copy`, candidate install smoke, and **Dirty Worktree Release Coverage**. For release-specific handoff, use `cyberhuatuo launch-assets --username your-github-username --framework langchain --release-tag v0.2.6 --target-contributors 3` so the runbook keeps the same target context. It may read `git status --porcelain`, but it does not stage files, publish releases, upload to PyPI, mutate remotes, or claim traction. When public APIs are rate-limited, `first_public_proof_pack` / `cyberhuatuo proof-pack` returns the **No-Network First Public Proof Pack** without fetching public metrics or inventing traction.
+The same preflight is available inside Claude/Codex through the MCP tool `marketplace_readiness_gate`. It first prints a **Flywheel Closure Verdict** with `closed`, `not closed`, or `unverified`, **Ready gates** / total gate counts, real evidence basis, blocking gates, and the non-fabrication rule. Its **Launch Closure Checklist** then orders the final public push gates: remote acquisition routes, PyPI Trusted Publisher, GitHub `release.published` trigger or protected `workflow_dispatch` fallback readiness, registry latest-version proof, first public proof, and recheck commands. It also prints a **First Public Proof Kit** with Prefilled Growth Flywheel Issue, Share Proof Issue, and Bounty Board Issue URLs, Created Growth Issue URL, Created Share Proof Issue URL, and Created Bounty Board Issue URL placeholders, a **Community Challenge Pack** with Prefilled Tournament Cup Issue, Prefilled Mentor Pact Issue, Prefilled Sect Recruitment Issue, Prefilled Season Board Issue, created-Issue placeholders, and commands for `tournament`, `mentor`, `sect-recruit`, and `season`, a **Protected Publish Fallback** command (`gh workflow run publish-pypi.yml -f release_tag=v0.2.7`) plus **GitHub Web Release**, **GitHub Actions workflow page**, PyPI Trusted Publisher settings links, a **Git Tag Candidate Install Bridge** plus **Candidate Install Smoke Gate** for stale PyPI recovery after the public tag exists, an **Install Decision Surface** that routes maintainers through `cyberhuatuo install-command` / MCP `current_install_command` before sending contributors to PyPI, Claude, Codex, or MCP marketplaces, Growth and Bounty `record-return` ledger commands, Share `record-share` attribution, an External Contributor Path, `cyberhuatuo bounty`, `market-copy` submission copy routing, recheck commands, and a copy-ready public proof post. The bridge keeps canonical `python -m pip install --upgrade cyberhuatuo` visible, may show `python -m pip install --upgrade "cyberhuatuo @ git+https://github.com/JinNing6/CyberHuaTuo-Plugin.git@v0.2.7"`, must be verified with `python -m cyberhuatuo candidate-install-smoke`, and does not close the PyPI install loop. When the maintainer needs to target one external contributor from that exposure, `first_contributor_invite` / `cyberhuatuo first-invite` returns a **First Contributor Invite Pack** with a local candidate snapshot, an Install Decision Surface, First Soul Ring issue URLs, record-session and challenge commands, proof rechecks, and copy-ready direct invite text that tells the maintainer to paste the Recommended Install. It also prints a **Local Launch Asset Audit** and the standalone `cyberhuatuo launch-assets` command gives the same read-only audit with a **Full Public Growth Release Bundle**, a **Public Release Operator Runbook** with `git push origin HEAD:main`, **GitHub Web Release**, **GitHub Actions workflow page**, `gh release create ... --verify-tag --notes-from-tag`, protected publish fallback, `cyberhuatuo market-copy`, candidate install smoke, and **Dirty Worktree Release Coverage**. For release-specific handoff, use `cyberhuatuo launch-assets --username your-github-username --framework langchain --release-tag v0.2.7 --target-contributors 3` so the runbook keeps the same target context. It may read `git status --porcelain`, but it does not stage files, publish releases, upload to PyPI, mutate remotes, or claim traction. When public APIs are rate-limited, `first_public_proof_pack` / `cyberhuatuo proof-pack` returns the **No-Network First Public Proof Pack** without fetching public metrics or inventing traction.
 
 When the release operator needs an external-contributor target list, `soul_ring_bounty_board` / `cyberhuatuo bounty` returns a **Soul Ring Bounty Board** from real local framework coverage gap data. It ranks claimable First Soul Ring Prescription Issue routes, prints `challenge`, `first-invite`, `proof-pack`, `market-copy`, and `traction-proof` commands, and does not invent downloads, retention, repost counts, referrals, rewards, reviews, or fake contributors.
 
